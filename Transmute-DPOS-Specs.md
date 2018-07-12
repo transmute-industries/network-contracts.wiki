@@ -26,18 +26,24 @@ The details and choice for the implementation can be found [here](https://github
 
 ### Delegating tokens
 
-Any address that holds `TST` can become a `Delegator` by bonding some of their tokens to an address (the `Delegate`)
+Any address `D` that holds `TSTs` can become a `Delegator` by bonding some of their tokens to an address `P` (the `Delegate`, or `Provider`)
 
 #### Requirements:
 - the `Delegator` has to be in the `Unbonded` state (default state)
 - the `Delegate` has to be either a registered `Provider` or the `Delegator` himself (in which case he would be bonding tokens to himself).
 
-  
+#### Steps
+- `D` has to approve the transfer of his tokens to the contract address by calling `approve(contractAddress, amount)`. The `approve()` function comes from the ERC20 specs and is necessary to allow the contract to hold the bonded tokens. `amount` has to be equal or greater to the amount `D` wishes to stake on `P`.
+- `D` calls `bond(providerAddress, bondedAmount)`. `providerAddress` has to be either the address of a registered provider, or the address of `D` himself (necessary step before becoming a provider). This will transfer `bondedAmount` from `D`'s balance to the contract address until `D` decides to `Unbond` / `Withdraw` his tokens. Of course, `D` cannot bond more than his balance (can be checked with `balanceOf()`), or more than the amount he approved in the first step.
+
+#### Limitations
 Currently a Delegator cannot bond tokens to different Providers from the same address.
+Once `bond()` is successfully called, `D` has to `unbond()` first, and wait the duration of the `unbondingPeriod` before he can bond to another provider
 
 ### Registering as a provider
 
-### Resigning as a provider
 
+
+### Resigning as a provider
 
 

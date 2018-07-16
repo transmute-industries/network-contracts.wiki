@@ -1,5 +1,3 @@
-# Transmute DPOS Specs:
-
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
 
 ## Roles

@@ -1,67 +1,75 @@
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
 
-## Roles
+# Roles
 
 In Transmute DPOS, there are two types of actors:
 - `Providers` whose role is to perform jobs on the network.
 - `Delegators` whose role is to select the `Providers` by staking tokens on the one(s) they trust
 
-## Mechanisms for `Delegators`
+# Mechanisms for Delegators
 
-### Delegating/Bonding tokens
+## Delegating/Bonding tokens
 
-Any address `D` that holds `TSTs` can become a `Delegator` by bonding their tokens to an address `P` (the Delegate, or `Provider`).
+An address `D` that holds `TSTs` can become a `Delegator` by bonding their tokens to an address `P` (the Delegate, or `Provider`).
 It is done by calling the function `bond(address _provider, uint _amount)`
 - `_provider` is the address of the provider that `D` wants to delegate to.
 - `_amount` is the amount of TSTs that `D` wants to delegate to `_provider`.
 [TODO](#) what does it do ?
 
-#### Requirements
+### Requirements
 - the sender (ie the `Delegator`) has to be in the `Unbonded` state (default state). You may call `delegatorStatus(address _delegator)` to check your state as a `Delegator`.
 - `_provider` has to the address of either:
     - a registered `Provider` in which case the `Delegator` is staking on the `Provider` so that he can run jobs on the network
     - the sender (ie the `Delegator`) himself, in which case he would be staking tokens on himself in order to register as a Provider. See [Registering as a Provider section](#)
 - `_amount` has to be > 0
 
-#### Steps
-- `D` has to approve the transfer of his tokens to the contract address by calling `approve(contractAddress, amount)`. The `approve()` function comes from the ERC20 specs and is necessary to allow the contract to transfer the tokens from the `Delegator`'s address to the contract's address. `amount` has to be equal or greater to the amount `D` wishes to stake on `P`.
+### Steps
+- `D` calls `approve(contractAddress, amount)` in order to approve the transfer of his tokens to the contract address. The `approve()` function comes from the ERC20 specs and is necessary to allow the contract to transfer the tokens from the `Delegator`'s address to the contract's address. `amount` has to be equal or greater to the amount `D` wishes to stake on `P`.
 - `D` calls `bond(_provider, _amount)`. This will transfer `_amount` from `D`'s balance to the contract address until `D` decides to [Unbond](#) / [Withdraw](#) his tokens. Of course, `D` cannot bond more than his balance (can be checked with `balanceOf(_address)`), or more than the amount he approved in the first step.
 
-#### Important
+### Important
 - A `Delegator` cannot bond tokens to different `Providers` from the same address.
 Once `bond()` is successfully called, `D` has to `unbond()` first, and wait the duration of the `unbondingPeriod` before he can bond to another provider
 [TODO](#)
 
-## Mechanisms for `Providers`
+## Unbonding tokens
 
-### Registering as a provider
+## Withdrawing tokens
 
-A `Provider` may register his parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
+## Rebonding tokens
+
+# Mechanisms for Providers
+
+## Registering as a Provider
+
+An address `P` may register their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
 - `_pricePerStorageMineral` is the price the `Provider` will charge per `Storage Mineral`
 - `_pricePerComputeMineral` is the price the `Provider` will charge per `Compute Mineral`
 - `_blockRewardCut` is the percentage of the block reward that bonded nodes will pay this `Provider` for successful role fulfillment
 - `_feeShare` is the percentage of the fees from providing mineral work that the `Provider` is willing to share with bonded nodes who delegate towards it.
 
-#### Requirements:
-- The `Provider` has to be a `Delegator` to himself (i.e he must have called `bond()` on himself prior to registering).
+### Requirements:
+- The `P` has to be a `Delegator` to himself (i.e he must have called `bond()` on himself prior to registering).
 - Parameters have to be valid:
     - `pricePerStorageMineral` and `pricePerComputeMineral` have to integers
-    - `blockRewardCut` and `feeShare` have to be valid percentages.
+    - `blockRewardCut` and `feeShare` have to be valid percentages
+- `P` must call `provider()` before the active round is locked (`rateLockDeadline` parameter). After the lock, `P` must wait for the start of the next round. `P` may start it by calling the `initializeRound()` function.
 
-#### Steps
-- `Provider` must bond to himself. See the Delegating/Bonding section.
-- 
+### Steps
+- `P` must delegate to himself. See the [Delegating/Bonding section](#)
+- `P` calls the `provider()` function with the parameters he wishes to register
+
+## Updating Provider's parameters
+An existing `Provider` may update their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
+
+The rest is the same as for [Registering as a provider]()
+
+## Resigning as a Provider
 
 
-### Updating `Provider`'s parameters
 
 
-### Resigning as a Provider
-
-
-
-
-## Rounds
+# Rounds
 
 At each round a new set of `Providers` are chosen to run jobs on the network.
 
@@ -75,3 +83,4 @@ Round steps:
 Rounds have variable length, but the actual election period `electionPeriodLength` is of fixed length
 The details and choice for the implementation can be found [here](https://github.com/transmute-industries/network-contracts/wiki/DPOS-Rounds-debate)
 
+# Parameters

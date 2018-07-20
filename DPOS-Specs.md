@@ -7,7 +7,14 @@ In Transmute DPOS, there are two types of actors:
 - `Providers` whose role is to perform jobs on the network.
 - `Delegators` whose role is to select the `Providers` by staking tokens on the one(s) they trust
 
-TODO: list States for `Delegators` and `Providers` ?
+`Providers` are at any time in one of the following states
+- `Unregistered` (default) when they haven't registered their parameters or when they have resigned from their role
+- `Registered` when they have registered their parameters
+
+`Delegators` are at any time in one of the following states
+- `Unbonded` (default) when they haven't bonded to any `Provider` or when they have successfully withdrawn their tokens after unbonding
+- `UnbondedWithTokensToWithdraw` when they have unbonded but not yet withdrawn their tokens
+- `Bonded` when they have bonded their tokens to a `Provider`
 
 # Mechanisms for Delegators
 

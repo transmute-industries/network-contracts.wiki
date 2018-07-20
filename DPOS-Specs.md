@@ -3,14 +3,17 @@ TODO: list all specs
 
 # Roles
 
+## Actors
 In Transmute DPOS, there are two types of actors:
 - `Providers` whose role is to perform jobs on the network.
 - `Delegators` whose role is to select the `Providers` by staking tokens on the one(s) they trust
 
+## Providers states
 `Providers` are at any time in one of the following states
 - `Unregistered` (default) when they haven't registered their parameters or when they have resigned from their role
 - `Registered` when they have registered their parameters
 
+## Delegators states
 `Delegators` are at any time in one of the following states
 - `Unbonded` (default) when they haven't bonded to any `Provider` or when they have successfully withdrawn their tokens after unbonding
 - `UnbondedWithTokensToWithdraw` when they have unbonded but not yet withdrawn their tokens
@@ -122,3 +125,5 @@ Rounds have variable length, but the actual election period `electionPeriodLengt
 The details and choice for the implementation can be found [here](https://github.com/transmute-industries/network-contracts/wiki/DPOS-Rounds-debate)
 
 # Parameters
+
+TODO

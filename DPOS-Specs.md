@@ -1,5 +1,13 @@
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
-TODO: list all specs 
+TODO: Add links (https://stackoverflow.com/questions/27981247/github-markdown-same-page-link)
+
+- [Delegating/Bonding tokens](#)
+- [Unbonding tokens](#)
+- [Withdrawing tokens](#)
+- [Rebonding tokens](#)
+- [Registering](#)
+- [Updating parameters](#)
+- [Resigning](#)
 
 # Roles
 
@@ -80,7 +88,7 @@ TODO
 
 # Mechanisms for Providers
 
-## Registering as a Provider
+## Registering
 
 An address `P` may register their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
 - `_pricePerStorageMineral` is the price the `Provider` will charge per `Storage Mineral`
@@ -99,12 +107,12 @@ An address `P` may register their parameters on the contract by calling the func
 - `P` must delegate to himself. See the [Delegating/Bonding section](#)
 - `P` calls the `provider()` function with the parameters he wishes to register
 
-## Updating Provider's parameters
+## Updating parameters
 An existing `Provider` may update their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
 
 Same as the [Registering as a provider]()
 
-## Resigning as a Provider
+## Resigning
 
 If a Provider wishes to resign, he may call the `unbond()` function.
 

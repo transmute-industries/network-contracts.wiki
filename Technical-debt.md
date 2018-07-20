@@ -1,1 +1,0 @@
-- `Provider.status` in `TransmuteDPOS.sol` tests the same thing as `containsProvider()` in `ProviderPool.sol`. Remove the former ?

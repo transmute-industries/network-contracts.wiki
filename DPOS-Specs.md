@@ -53,15 +53,20 @@ A `Delegator D` that is delegating towards a `Provider P` may unbond his tokens 
 
 ## Withdrawing tokens
 
-A `Delegator` D that have unbonded his tokens
+A `Delegator` D that has unbonded his tokens may call `withdraw()` to get his tokens back.
 
 ### Requirements
 - `D` must be in the `UnbondedWithTokensToWithdraw` state
+- `D` must have waited the `unbondingPeriod`. The block after which it is ok to withdraw is stored in `withdrawInformation.withdrawBlock`
 
 ### Steps
-- 
+- `D` calls `withdraw()`
+- `D` enters the `Unbonded` state
+- `D` gets his tokens back. They are transfered from the contract's address back to `D`'s address. 
 
 ## Rebonding tokens
+
+TODO
 
 # Mechanisms for Providers
 
@@ -87,12 +92,13 @@ An address `P` may register their parameters on the contract by calling the func
 ## Updating Provider's parameters
 An existing `Provider` may update their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
 
-The rest is the same as for [Registering as a provider]()
+Same as the [Registering as a provider]()
 
 ## Resigning as a Provider
 
+If a Provider wishes to resign, he may call the `unbond()` function.
 
-
+Same as the [Unbonding tokens](#) section.
 
 # Rounds
 

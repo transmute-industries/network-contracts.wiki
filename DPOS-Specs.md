@@ -1,10 +1,13 @@
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
+TODO: list all specs 
 
 # Roles
 
 In Transmute DPOS, there are two types of actors:
 - `Providers` whose role is to perform jobs on the network.
 - `Delegators` whose role is to select the `Providers` by staking tokens on the one(s) they trust
+
+TODO: list States for `Delegators` and `Providers` ?
 
 # Mechanisms for Delegators
 
@@ -34,7 +37,29 @@ Once `bond()` is successfully called, `D` has to `unbond()` first, and wait the 
 
 ## Unbonding tokens
 
+A `Delegator D` that is delegating towards a `Provider P` may unbond his tokens by calling the function `unbond()`.
+
+### Requirements
+- `D` must be in the `Bonded` state
+
+### Steps
+- `D` calls `unbond()`
+- `D` is removed from the `delegators` mapping, and the amount previously bonded is subtracted from the `Provider`'s `totalBondedAmount`.
+- `D` enters the `UnbondedWithTokensToWithdraw` state and an entry in the `withdrawInformations` mapping is created, containing the amount that can be withdrawn, and the block from which it can be withdraw. `withdrawBlock = currentBlock + unbondingPeriod` 
+
+### Important
+- This process does not give `D` his tokens back, `D` will have to wait out the `unbondingPeriod` and then follow the [Withdrawing tokens](#) procedure.
+- If a `Provider` calls this function, it will break the rule that a `Provider` has to be a `Delegator` to himself. Therefore it will delete the `Provider` from the `providers` mapping with the `resignAsProvider()` function
+
 ## Withdrawing tokens
+
+A `Delegator` D that have unbonded his tokens
+
+### Requirements
+- `D` must be in the `UnbondedWithTokensToWithdraw` state
+
+### Steps
+- 
 
 ## Rebonding tokens
 

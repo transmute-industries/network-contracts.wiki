@@ -1,13 +1,13 @@
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
 TODO: Add links (https://stackoverflow.com/questions/27981247/github-markdown-same-page-link)
 
-- [Delegating/Bonding tokens](#)
-- [Unbonding tokens](#)
-- [Withdrawing tokens](#)
-- [Rebonding tokens](#)
-- [Registering](#)
-- [Updating parameters](#)
-- [Resigning](#)
+- [Delegating/Bonding tokens](#delegatingbonding-tokens)
+- [Unbonding tokens](#unbonding-tokens)
+- [Withdrawing tokens](#withdrawing-tokens)
+- [Rebonding tokens](#rebonding-tokens)
+- [Registering](#registering)
+- [Updating parameters](#updating-parameters)
+- [Resigning](#resigning)
 
 # Roles
 
@@ -35,13 +35,12 @@ An address `D` that holds `TSTs` can become a `Delegator` by bonding their token
 It is done by calling the function `bond(address _provider, uint _amount)`
 - `_provider` is the address of the provider that `D` wants to delegate to.
 - `_amount` is the amount of TSTs that `D` wants to delegate to `_provider`.
-[TODO](#) what does it do ?
 
 ### Requirements
 - the sender (ie the `Delegator`) has to be in the `Unbonded` state (default state). You may call `delegatorStatus(address _delegator)` to check your state as a `Delegator`.
 - `_provider` has to the address of either:
     - a registered `Provider` in which case the `Delegator` is staking on the `Provider` so that he can run jobs on the network
-    - the sender (ie the `Delegator`) himself, in which case he would be staking tokens on himself in order to register as a Provider. See [Registering as a Provider section](#)
+    - the sender (ie the `Delegator`) himself, in which case he would be staking tokens on himself in order to register as a Provider. See [Registering as a Provider section](#registering)
 - `_amount` has to be > 0
 
 ### Steps
@@ -51,7 +50,6 @@ It is done by calling the function `bond(address _provider, uint _amount)`
 ### Important
 - A `Delegator` cannot bond tokens to different `Providers` from the same address.
 Once `bond()` is successfully called, `D` has to `unbond()` first, and wait the duration of the `unbondingPeriod` before he can bond to another provider
-[TODO](#)
 
 ## Unbonding tokens
 
@@ -66,7 +64,7 @@ A `Delegator D` that is delegating towards a `Provider P` may unbond his tokens 
 - `D` enters the `UnbondedWithTokensToWithdraw` state and an entry in the `withdrawInformations` mapping is created, containing the amount that can be withdrawn, and the block from which it can be withdraw. `withdrawBlock = currentBlock + unbondingPeriod` 
 
 ### Important
-- This process does not give `D` his tokens back, `D` will have to wait out the `unbondingPeriod` and then follow the [Withdrawing tokens](#) procedure.
+- This process does not give `D` his tokens back, `D` will have to wait out the `unbondingPeriod` and then follow the [Withdrawing tokens](#withdrawing-tokens) procedure.
 - If a `Provider` calls this function, it will break the rule that a `Provider` has to be a `Delegator` to himself. Therefore it will delete the `Provider` from the `providers` mapping with the `resignAsProvider()` function
 
 ## Withdrawing tokens
@@ -110,13 +108,13 @@ An address `P` may register their parameters on the contract by calling the func
 ## Updating parameters
 An existing `Provider` may update their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
 
-Same as the [Registering as a provider]()
+Same as the [Registering as a provider](#registering)
 
 ## Resigning
 
 If a Provider wishes to resign, he may call the `unbond()` function.
 
-Same as the [Unbonding tokens](#) section.
+Same as the [Unbonding tokens](#unbonding-tokens) section.
 
 # Rounds
 

@@ -1,5 +1,4 @@
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
-TODO: Add links (https://stackoverflow.com/questions/27981247/github-markdown-same-page-link)
 
 - [Delegating/Bonding tokens](#delegatingbonding-tokens)
 - [Unbonding tokens](#unbonding-tokens)
@@ -45,7 +44,7 @@ It is done by calling the function `bond(address _provider, uint _amount)`
 
 ### Steps
 - `D` calls `approve(contractAddress, amount)` in order to approve the transfer of his tokens to the contract address. The `approve()` function comes from the ERC20 specs and is necessary to allow the contract to transfer the tokens from the `Delegator`'s address to the contract's address. `amount` has to be equal or greater to the amount `D` wishes to stake on `P`.
-- `D` calls `bond(_provider, _amount)`. This will transfer `_amount` from `D`'s balance to the contract address until `D` decides to [Unbond](#) / [Withdraw](#) his tokens. Of course, `D` cannot bond more than his balance (can be checked with `balanceOf(_address)`), or more than the amount he approved in the first step.
+- `D` calls `bond(_provider, _amount)`. This will transfer `_amount` from `D`'s balance to the contract address until `D` decides to [Unbond](#unbonding-tokens) / [Withdraw](#withdrawing-tokens) his tokens. Of course, `D` cannot bond more than his balance (can be checked with `balanceOf(_address)`), or more than the amount he approved in the first step.
 
 ### Important
 - A `Delegator` cannot bond tokens to different `Providers` from the same address.
@@ -102,7 +101,7 @@ An address `P` may register their parameters on the contract by calling the func
 - `P` must call `provider()` before the active round is locked (`rateLockDeadline` parameter). After the lock, `P` must wait for the start of the next round. `P` may start it by calling the `initializeRound()` function.
 
 ### Steps
-- `P` must delegate to himself. See the [Delegating/Bonding section](#)
+- `P` must delegate to himself. See the [Delegating/Bonding section](#delegatingbonding-tokens)
 - `P` calls the `provider()` function with the parameters he wishes to register
 
 ## Updating parameters

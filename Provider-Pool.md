@@ -6,18 +6,18 @@ It is implemented using two contracts:
 
 [ProviderPool.sol](https://github.com/transmute-industries/network-contracts/blob/master/contracts/ProviderPool.sol) offers several methods to:
 - interact with the pool
-```
+```solidity
 function addProvider(address _provider, uint _bondedAmount) internal;
 function updateProvider(address _provider, uint _newBondedAmount) internal;
 function removeProvider(address _provider) internal;
 ```
 - view the current state of the pool 
-```
+```solidity
 function getProvider(address _provider) external view returns (uint, address, address);
 function containsProvider(address _provider) external view returns (bool);
 ```
 - set parameters
-```
+```solidity
 function setMaxNumberOfProviders(uint _maxNumber) external onlyOwner;
 ```
 

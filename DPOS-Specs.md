@@ -31,7 +31,10 @@ In Transmute DPOS, there are two types of actors:
 ## Delegating/Bonding tokens
 
 An address `D` that holds `TSTs` can become a `Delegator` by bonding their tokens to an address `P` (the Delegate, or `Provider`).
-It is done by calling the function `bond(address _provider, uint _amount)`
+It is done by calling the function 
+```solidity
+function bond(address _provider, uint _amount)
+```
 - `_provider` is the address of the provider that `D` wants to delegate to.
 - `_amount` is the amount of TSTs that `D` wants to delegate to `_provider`.
 
@@ -52,7 +55,10 @@ Once `bond()` is successfully called, `D` has to `unbond()` first, and wait the 
 
 ## Unbonding tokens
 
-A `Delegator D` that is delegating towards a `Provider P` may unbond his tokens by calling the function `unbond()`.
+A `Delegator D` that is delegating towards a `Provider P` may unbond his tokens by calling the function
+```solidity
+function unbond()
+```
 
 ### Requirements
 - `D` must be in the `Bonded` state
@@ -68,7 +74,10 @@ A `Delegator D` that is delegating towards a `Provider P` may unbond his tokens 
 
 ## Withdrawing tokens
 
-A `Delegator` D that has unbonded his tokens may call `withdraw()` to get his tokens back.
+A `Delegator` D that has unbonded his tokens may call this function to get his tokens back. 
+```solidity
+function withdraw()
+``` 
 
 ### Requirements
 - `D` must be in the `UnbondedWithTokensToWithdraw` state
@@ -87,7 +96,10 @@ TODO
 
 ## Registering
 
-An address `P` may register their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
+An address `P` may register their parameters on the contract by calling the function 
+```solidity
+function provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)
+```
 - `_pricePerStorageMineral` is the price the `Provider` will charge per `Storage Mineral`
 - `_pricePerComputeMineral` is the price the `Provider` will charge per `Compute Mineral`
 - `_blockRewardCut` is the percentage of the block reward that bonded nodes will pay this `Provider` for successful role fulfillment
@@ -105,13 +117,19 @@ An address `P` may register their parameters on the contract by calling the func
 - `P` calls the `provider()` function with the parameters he wishes to register
 
 ## Updating parameters
-An existing `Provider` may update their parameters on the contract by calling the function `provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)`
+An existing `Provider` may update their parameters on the contract by calling the function 
+```solidity
+function provider(uint _pricePerStorageMineral, uint _pricePerComputeMineral, uint _blockRewardCut, uint _feeShare)
+```
 
 Same as the [Registering as a provider](#registering)
 
 ## Resigning
 
-If a Provider wishes to resign, he may call the `unbond()` function.
+If a Provider wishes to resign, he may call the function.
+```solidity
+function unbond()
+```
 
 Same as the [Unbonding tokens](#unbonding-tokens) section.
 

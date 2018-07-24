@@ -7,7 +7,7 @@ In some contracts like [ProviderPool.sol](https://github.com/transmute-industrie
 ## Solution
 
 To solve that problem we used a [TestProviderPool.sol](https://github.com/transmute-industries/network-contracts/blob/master/contracts/TestProviderPool.sol) that inherits from [ProviderPool.sol](https://github.com/transmute-industries/network-contracts/blob/master/contracts/ProviderPool.sol) except it has the same functions with `public` visibility:
-```
+```solidity
 function publicAddProvider(address _provider, uint _bondedAmount) public {
     addProvider(_provider, _bondedAmount);
 }

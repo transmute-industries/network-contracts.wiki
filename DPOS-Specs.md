@@ -1,12 +1,14 @@
 This page explains the mechanisms associated with Transmute's Delegated Proof of Stake algorithm.
 
-- [Delegating/Bonding tokens](#delegatingbonding-tokens)
-- [Unbonding tokens](#unbonding-tokens)
-- [Withdrawing tokens](#withdrawing-tokens)
-- [Rebonding tokens](#rebonding-tokens)
-- [Registering](#registering)
-- [Updating parameters](#updating-parameters)
-- [Resigning](#resigning)
+- For `Delegators`:
+    - [Delegating/Bonding tokens](#delegatingbonding-tokens)
+    - [Unbonding tokens](#unbonding-tokens)
+    - [Withdrawing tokens](#withdrawing-tokens)
+    - [Rebonding tokens](#rebonding-tokens)
+- For `Providers`:
+    - [Registering](#registering)
+    - [Updating parameters](#updating-parameters)
+    - [Resigning](#resigning)
 
 # Roles
 

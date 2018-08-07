@@ -92,7 +92,30 @@ function withdraw()
 
 ## Rebonding tokens
 
-TODO
+A Delegator that has unbonded can rebond his new tokens to a new Provider without having to withdraw them first.
+It is done by calling the function 
+```solidity
+function rebond(address _provider)
+```
+- `_provider` is the address of the provider that `D` wants to rebond to.
+
+### Requirements
+- the sender (ie the `Delegator`) has to be in the `Unbonding` state. You may call `delegatorStatus(address _delegator)` to check your state as a `Delegator`.
+- `_provider` has to the address of either:
+    - a registered `Provider` in which case the `Delegator` is staking on the `Provider` so that he can run jobs on the network
+    - the sender (ie the `Delegator`) himself, in which case he would be staking tokens on himself in order to register as a Provider. See [Registering as a Provider section](#registering)
+
+### Steps
+- `D` calls `rebond(_provider)` and enters the `Bonded` state.
+
+### Important
+- A Delegator cannot choose the amount to rebond. It will automatically be the amount that was bonded to the previous `Provider`. Here is an example why it does not work to be able to choose a rebonded amount different to the one previously bonded:
+
+    - D bond 10 TST to P
+    - D unbonds, so an unbondingInformation object is created containing "withdrawBlock" and "amount" information, that can be used for `withdraw()` or for `rebond()`
+    - if D rebonds less than 10 TST, let's say 6 there is a problem. It puts D in an in between state where he is Bonded to a new Provider but he still Unbonding because he has unbondingInformation (the 4 TST left). Moreover this new unbondingInformation object can't be treated like the previous one because it can only be `withdrawn()` not `rebonded()` (or else D would bond to two different providers which is against the rules).
+    - else D rebonds exactly 10 TST then D is Bonded to the new Provider and unbondingInformation is deleted
+
 
 # Mechanisms for Providers
 

@@ -1,4 +1,4 @@
-There are several states a Provider can be in:
+There are several states a `Provider` can be in:
 
 - `Unregistered`: When an address `P` hasn't successfully called the `bond()` function, or when it has and then resigned with `unbond()`
 - `Registered`: When an address `P` has successfully called the `bond()` function. Being in this state means that:

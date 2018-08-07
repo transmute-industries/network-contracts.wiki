@@ -56,7 +56,7 @@ function unbond()
 ### Steps
 - `D` calls `unbond()`
 - `D` is removed from the `delegators` mapping, and the amount previously bonded is subtracted from the `Provider`'s `totalBondedAmount`.
-- `D` enters the `UnbondedWithTokensToWithdraw` state and an entry in the `withdrawInformations` mapping is created, containing the amount that can be withdrawn, and the block from which it can be withdraw. `withdrawBlock = currentBlock + unbondingPeriod` 
+- `D` enters the `Unbonding` state and an entry in the `withdrawInformations` mapping is created, containing the amount that can be withdrawn, and the block from which it can be withdraw. `withdrawBlock = currentBlock + unbondingPeriod` 
 
 ### Important
 - This process does not give `D` his tokens back, `D` will have to wait out the `unbondingPeriod` and then follow the [Withdrawing tokens](#withdrawing-tokens) procedure.
@@ -70,7 +70,7 @@ function withdraw()
 ``` 
 
 ### Requirements
-- `D` must be in the `UnbondedWithTokensToWithdraw` state
+- `D` must be in the `Unbonding` state
 - `D` must have waited the `unbondingPeriod`. The block after which it is ok to withdraw is stored in `withdrawInformation.withdrawBlock`
 
 ### Steps

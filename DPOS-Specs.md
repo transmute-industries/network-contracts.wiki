@@ -159,7 +159,3 @@ Round steps:
 
 Rounds have variable length, but the actual election period `electionPeriodLength` is of fixed length
 The details and choice for the implementation can be found [here](https://github.com/transmute-industries/network-contracts/wiki/DPOS-Rounds-debate)
-
-# Parameters
-
-TODO
